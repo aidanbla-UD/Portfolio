@@ -116,6 +116,25 @@ a.card:hover,a.card:focus-visible{
 .card .tools{font-size:.88rem;color:var(--tag-ink);margin:0 0 10px}
 .card .go{font-weight:600;color:var(--teal);font-size:.95rem}
 
+/* Featured project */
+.card.featured{
+  grid-column:1 / -1;
+  border-left:5px solid var(--teal);
+  padding:28px 30px;
+}
+.card.featured h3{font-size:1.45rem}
+.card.featured p{color:var(--ink);font-size:1.02rem}
+.badge{
+  align-self:flex-start;
+  background:var(--navy);color:#fff;
+  font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
+  padding:4px 12px;border-radius:999px;margin-bottom:12px;
+}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+.stat{background:var(--tag);border-radius:10px;padding:14px 16px}
+.stat strong{display:block;color:var(--navy);font-size:1.2rem;line-height:1.2}
+.stat span{color:var(--mute);font-size:.88rem}
+
 /* Contact */
 .contact{text-align:center}
 .btn{
@@ -135,6 +154,8 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:24px 20px 36
   section{padding:28px 0}
   .grid{grid-template-columns:1fr}
   .entry,.card{padding:18px}
+  .card.featured{padding:20px}
+  .stats{grid-template-columns:1fr}
   .meta{text-align:left;width:100%}
 }
 </style>
@@ -304,6 +325,20 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:24px 20px 36
     <h2>My projects</h2>
     <div class="grid">
 
+      <a class="card featured" href="https://cycle-aware-factor-premia.lovable.app">
+        <span class="badge">Featured project</span>
+        <span class="kind">FINC 430 &middot; Team research project</span>
+        <h3>Factor Premia Over Time: AQR, Factor Investing and the Business Cycle</h3>
+        <p>Our four-person team used AQR Capital Management as an industry case study and analyzed a century of US factor data: monthly long-short returns for 13 factor themes from 1926 to 2025, from the Jensen, Kelly and Pedersen (JKP) library. We compared the themes on returns, risk and correlations, tested whether their premia behave differently in recessions than in expansions, and asked whether a simple model can time them. I led the boom-versus-recession analysis and built the ridge regression model, which uses 12 months of past returns on all 13 themes to predict the next month's portfolio return.</p>
+        <div class="stats">
+          <div class="stat"><strong>Sharpe 0.49 &rarr; 0.70</strong><span>with KNN timing</span></div>
+          <div class="stat"><strong>$1 &rarr; $2.90</strong><span>since 1991 with KNN</span></div>
+          <div class="stat"><strong>1.03 Sharpe</strong><span>diversifying across all 13 themes</span></div>
+        </div>
+        <p class="tools">R &middot; KNN &middot; Ridge regression &middot; Business-cycle analysis</p>
+        <span class="go">Visit the project site &rarr;</span>
+      </a>
+
       <a class="card" href="projects/project-1.html">
         <span class="kind">Machine learning</span>
         <h3>Predicting Which Customers Will Leave</h3>
@@ -318,22 +353,6 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:24px 20px 36
         <p>A random forest that predicted customer churn more accurately on new customers than a single decision tree.</p>
         <p class="tools">Python &middot; scikit-learn</p>
         <span class="go">View project &rarr;</span>
-      </a>
-
-      <a class="card" href="https://github.com/aidanbla-UD/Portfolio/blob/main/projects/FINC430_Step4_Ridge.ipynb">
-        <span class="kind">FINC 430 &middot; Team 11</span>
-        <h3>Factor Investing with Ridge Regression</h3>
-        <p>Tests whether 12 months of returns on 13 factor themes can predict next month's portfolio return, compared against OLS and the historical average.</p>
-        <p class="tools">R &middot; glmnet &middot; data.table</p>
-        <span class="go">View notebook &rarr;</span>
-      </a>
-
-      <a class="card" href="https://cycle-aware-factor-premia.lovable.app">
-        <span class="kind">FINC 430 &middot; Team project</span>
-        <h3>Factor Premia Over Time</h3>
-        <p>A team research site on AQR and factor investing that uses a century of US factor data to study how factor premia behave across the business cycle.</p>
-        <p class="tools">R &middot; KNN &middot; Regression</p>
-        <span class="go">Visit site &rarr;</span>
       </a>
 
       <a class="card" href="https://b-lake-a.github.io/spin-or-fact/">

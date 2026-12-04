@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aidan Blake | Portfolio</title>
+<meta name="description" content="Aidan Blake: Finance and FinTech student at the University of Delaware, future data analyst.">
+<style>
+:root{
+  --navy:#16324f;
+  --teal:#1f6f78;
+  --ink:#1e2a36;
+  --mute:#5b6875;
+  --line:#dfe5eb;
+  --bg:#f5f7f9;
+  --card:#ffffff;
+  --tag:#e8f0f3;
+  --tag-ink:#1f4f5a;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+a{color:var(--teal)}
+a:hover{color:var(--navy)}
+img{max-width:100%;display:block}
+
+/* Header */
+.header{
+  background:linear-gradient(120deg,var(--navy),var(--teal));
+  color:#fff;
+  text-align:center;
+  padding:56px 20px 64px;
+}
+.photo{
+  width:168px;height:168px;
+  margin:0 auto 20px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  background:#d9e2ea;
+}
+.header h1{font-size:clamp(2.1rem,6vw,3rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.headline{font-size:clamp(1.05rem,2.6vw,1.3rem);margin:0 0 26px;opacity:.92}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.nav a{
+  color:#fff;text-decoration:none;font-size:.95rem;
+  padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);
+}
+.nav a:hover{background:rgba(255,255,255,.2);color:#fff}
+
+/* Layout */
+main{max-width:960px;margin:0 auto;padding:12px 20px 48px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font-size:1.55rem;color:var(--navy);margin:0 0 20px;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin:0}
+p{margin:0 0 12px}
+.lead{font-size:1.1rem;max-width:46em}
+
+/* Experience and education */
+.entry{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  margin-bottom:16px;
+}
+.entry-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.role{color:var(--teal);font-weight:600;margin:2px 0 0}
+.meta{color:var(--mute);font-size:.92rem;text-align:right}
+.entry ul{margin:12px 0 0;padding-left:20px}
+.entry li{margin-bottom:6px}
+.sub{font-size:1.15rem;color:var(--navy);margin:28px 0 14px}
+.small-list{display:grid;gap:12px}
+.small-list .entry{margin:0;padding:16px 20px}
+
+/* Skills */
+.skill-group{margin-bottom:18px}
+.skill-group h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{
+  background:var(--tag);color:var(--tag-ink);
+  padding:6px 14px;border-radius:999px;font-size:.92rem;font-weight:500;
+}
+
+/* Projects */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{
+  display:flex;flex-direction:column;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  color:var(--ink);
+  text-decoration:none;
+  transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+a.card:hover,a.card:focus-visible{
+  border-color:var(--teal);
+  box-shadow:0 10px 24px rgba(22,50,79,.1);
+  transform:translateY(-2px);
+  color:var(--ink);
+}
+.card .kind{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:6px}
+.card h3{color:var(--navy);margin-bottom:8px}
+.card p{color:var(--mute);margin:0 0 14px;flex-grow:1}
+.card .tools{font-size:.88rem;color:var(--tag-ink);margin:0 0 10px}
+.card .go{font-weight:600;color:var(--teal);font-size:.95rem}
+
+/* Contact */
+.contact{text-align:center}
+.btn{
+  display:inline-block;margin-top:6px;
+  background:var(--navy);color:#fff;text-decoration:none;
+  padding:12px 26px;border-radius:999px;font-weight:600;
+}
+.btn:hover{background:var(--teal);color:#fff}
+
+footer{text-align:center;color:var(--mute);font-size:.88rem;padding:24px 20px 36px}
+
+/* Phone */
+@media (max-width:680px){
+  .header{padding:40px 16px 48px}
+  .photo{width:136px;height:136px}
+  main{padding:4px 16px 36px}
+  section{padding:28px 0}
+  .grid{grid-template-columns:1fr}
+  .entry,.card{padding:18px}
+  .meta{text-align:left;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img class="photo" src="https://github.com/user-attachments/assets/081d4ac0-bb1d-4dc3-8d67-467bf13c5f0c" alt="Photo of Aidan Blake">
+  <h1>Aidan Blake</h1>
+  <p class="headline">Finance &amp; FinTech student &middot; Future data analyst</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p class="lead">I'm a senior at the University of Delaware's Lerner College of Business &amp; Economics, studying Finance with a minor in FinTech and graduating in May 2027. As a Dynasty Labs Summer Analyst at Dynasty Financial Partners I built and shipped an AI platform, rebuilt the CEO's Power BI analytics dashboard, and QA'd financial reports for network firms. I work in Python, R, SQL, Excel, Power BI and Tableau, and I'm looking for a role as a data analyst.</p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article class="entry">
+      <div class="entry-top">
+        <div>
+          <h3>Dynasty Financial Partners</h3>
+          <p class="role">Dynasty Labs Summer Analyst</p>
+        </div>
+        <div class="meta">St. Petersburg, FL<br>June 2026 &ndash; Aug 2026</div>
+      </div>
+      <ul>
+        <li>Built and shipped Dynasty Artificial Intern, an AI platform that extracts tasks from team communications into a live dashboard.</li>
+        <li>Rebuilt the CEO analytics Power BI dashboard sent to all network firms, standardizing color, type and layout to the brand.</li>
+        <li>Helped build an interactive app profiling 60 network firms' target clients, advisor criteria and open roles.</li>
+        <li>Performed QA on financial reports delivered to Dynasty's network firms across the RIA space.</li>
+        <li>Worked with departments outside of Tech, including sales, finance, investments and compliance.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="entry-top">
+        <div>
+          <h3>Rocha &amp; Company, PC</h3>
+          <p class="role">Accounting Summer Intern</p>
+        </div>
+        <div class="meta">Gaithersburg, MD<br>May 2025 &ndash; Feb 2026</div>
+      </div>
+      <ul>
+        <li>Prepared journal entries, general ledger reconciliations and supporting documentation for accurate reporting.</li>
+        <li>Assisted with month-end and quarter-end close, helping prepare financial statements.</li>
+        <li>Used Excel to analyze financial data, identify variances, and support forecasting and budgeting.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="entry-top">
+        <div>
+          <h3>True Sports Physical Therapy</h3>
+          <p class="role">Physical Therapy Aide</p>
+        </div>
+        <div class="meta">Frederick, MD<br>Aug 2023 &ndash; Jan 2024</div>
+      </div>
+      <ul>
+        <li>Worked with physical therapists to explain treatment options and payment plans to clients.</li>
+        <li>Organized patient schedules and contributed to marketing to grow the client base.</li>
+        <li>Supported patient care with therapeutic exercises and progress documentation.</li>
+      </ul>
+    </article>
+
+    <h3 class="sub">Leadership &amp; involvement</h3>
+    <div class="small-list">
+      <div class="entry">
+        <div class="entry-top">
+          <div>
+            <h3>Alpha Epsilon Pi</h3>
+            <p class="role">Formal Committee</p>
+          </div>
+          <div class="meta">Newark, DE<br>Aug 2023 &ndash; Present</div>
+        </div>
+        <ul>
+          <li>Negotiated pricing with general managers to keep events cost-efficient and within budget.</li>
+          <li>Coordinated event logistics, including vendor management and on-site execution.</li>
+          <li>Raised money through UDance for children with cancer.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <div>
+            <h3>International Finance &amp; Markets Club</h3>
+            <p class="role">Financial Analyst</p>
+          </div>
+          <div class="meta">Newark, DE<br>Apr 2025 &ndash; Present</div>
+        </div>
+        <ul>
+          <li>Research and present emerging-market investment strategies with club members; weekly discussions on global markets.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <div>
+            <h3>Sleep In Heavenly Peace</h3>
+            <p class="role">Volunteer</p>
+          </div>
+          <div class="meta">Frederick, MD<br>May 2022 &ndash; June 2025</div>
+        </div>
+        <ul>
+          <li>Built and delivered beds for low-income families.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <article class="entry">
+      <div class="entry-top">
+        <div>
+          <h3>University of Delaware, Lerner College of Business &amp; Economics</h3>
+          <p class="role">Bachelor of Science in Finance &middot; Minor in FinTech</p>
+        </div>
+        <div class="meta">Newark, DE<br>Expected May 2027</div>
+      </div>
+      <ul>
+        <li>UD Presidential Scholarship</li>
+        <li>Relevant coursework: Fintech &amp; Data Science for Finance (FINC 430), Advanced Machine Learning (BANA 409), Advanced Corporate Finance (FINC 413), Banking &amp; Monetary Policy (ECON 308)</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill-group">
+      <h3>Data &amp; programming</h3>
+      <ul class="tags">
+        <li>Python</li><li>R</li><li>SQL</li><li>Data pipelines</li><li>Tree-based models</li><li>Data cleaning</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Visualization &amp; reporting</h3>
+      <ul class="tags">
+        <li>Power BI</li><li>Tableau</li><li>Excel modeling</li><li>Microsoft Access</li><li>PowerPoint</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>AI development</h3>
+      <ul class="tags">
+        <li>LLM-based tools</li><li>Automation</li><li>Prompt engineering</li><li>API integration</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Accounting &amp; tax software</h3>
+      <ul class="tags">
+        <li>Lacerte</li><li>QuickBooks</li><li>Doc.It</li><li>Oracle</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>My projects</h2>
+    <div class="grid">
+
+      <a class="card" href="projects/project-1.html">
+        <span class="kind">Machine learning</span>
+        <h3>Predicting Which Customers Will Leave</h3>
+        <p>A decision tree in Python that flags which customers of a practice wireless company are most likely to cancel.</p>
+        <p class="tools">Python &middot; pandas &middot; scikit-learn</p>
+        <span class="go">View project &rarr;</span>
+      </a>
+
+      <a class="card" href="projects/project-2.html">
+        <span class="kind">Machine learning</span>
+        <h3>Can a Team of Trees Beat One Tree?</h3>
+        <p>A random forest that predicted customer churn more accurately on new customers than a single decision tree.</p>
+        <p class="tools">Python &middot; scikit-learn</p>
+        <span class="go">View project &rarr;</span>
+      </a>
+
+      <a class="card" href="https://github.com/aidanbla-UD/Portfolio/blob/main/projects/FINC430_Step4_Ridge.ipynb">
+        <span class="kind">FINC 430 &middot; Team 11</span>
+        <h3>Factor Investing with Ridge Regression</h3>
+        <p>Tests whether 12 months of returns on 13 factor themes can predict next month's portfolio return, compared against OLS and the historical average.</p>
+        <p class="tools">R &middot; glmnet &middot; data.table</p>
+        <span class="go">View notebook &rarr;</span>
+      </a>
+
+      <a class="card" href="https://cycle-aware-factor-premia.lovable.app">
+        <span class="kind">FINC 430 &middot; Team project</span>
+        <h3>Factor Premia Over Time</h3>
+        <p>A team research site on AQR and factor investing that uses a century of US factor data to study how factor premia behave across the business cycle.</p>
+        <p class="tools">R &middot; KNN &middot; Regression</p>
+        <span class="go">Visit site &rarr;</span>
+      </a>
+
+      <a class="card" href="https://b-lake-a.github.io/spin-or-fact/">
+        <span class="kind">EDUC 485 &middot; Multimedia</span>
+        <h3>Spin or Fact?</h3>
+        <p>A financial news media literacy site that compares how two outlets cover the same story so readers can spot the slant.</p>
+        <p class="tools">HTML &middot; CSS</p>
+        <span class="go">Visit site &rarr;</span>
+      </a>
+
+      <div class="card">
+        <span class="kind">Data visualization</span>
+        <h3>NYC Property Search</h3>
+        <p>An interactive Tableau search of New York City properties by bedrooms, bathrooms, square footage, neighborhood and property type, presented as an interactive board.</p>
+        <p class="tools">Tableau</p>
+      </div>
+
+      <div class="card">
+        <span class="kind">Rocha &amp; Company</span>
+        <h3>Excel Tax Planner</h3>
+        <p>An Excel tool that takes a client's wages, interest, dividends and capital gains and returns the best filing status. The firm still uses it.</p>
+        <p class="tools">Excel</p>
+      </div>
+
+      <div class="card">
+        <span class="kind">Personal project</span>
+        <h3>Stock Insights</h3>
+        <p>A research app where you type a stock or ETF ticker and get its data, charts, a DCF valuation and price alerts in one place.</p>
+        <p class="tools">Python &middot; Flask &middot; SQLite</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>The best way to reach me is on LinkedIn.</p>
+    <a class="btn" href="https://www.linkedin.com/in/aidan-blake-" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </section>
+
+</main>
+
+<footer>&copy; 2026 Aidan Blake</footer>
+
+</body>
+</html>
